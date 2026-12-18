@@ -72,4 +72,19 @@ export const colors = createGlobalTheme(':root', {
     200: '#E7E5E4',
     300: '#D6D3D1',
   },
+  /** 첫살림 공용 컴포넌트 토큰 */
+  brand: {
+    accent: '#17694A',
+    accentInk: '#FFFFFF',
+    infoBg: '#E3ECE6',
+    ink: '#16211B',
+    ink2: '#3C4A42',
+    line: '#D5DDD6',
+    line2: '#B9C5BC',
+    chip: '#E7EEE9',
+    chipLine: '#A9BAB0',
+    ok: '#1E6B4A',
+    okBg: '#E1F0E7',
+    card: '#FFFFFF',
+  },
 })

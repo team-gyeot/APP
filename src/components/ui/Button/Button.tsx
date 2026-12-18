@@ -2,7 +2,7 @@ import { type ButtonHTMLAttributes, type ReactNode } from 'react'
 import { buttonRecipe } from './Button.css.ts'
 import { cn } from '@/utils/cn'
 
-export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'
+export type ButtonVariant = 'primary' | 'secondary' | 'outline'
 export type ButtonSize = 'sm' | 'md' | 'lg'
 
 export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
@@ -21,7 +21,7 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
  * 주요 액션 버튼.
  *
  * @example
- * <Button variant="primary" size="md" onClick={save}>저장</Button>
+ * <Button variant="primary" size="lg" onClick={save}>저장</Button>
  */
 export function Button({
   variant = 'primary',

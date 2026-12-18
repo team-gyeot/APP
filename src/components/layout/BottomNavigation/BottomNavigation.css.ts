@@ -16,7 +16,7 @@ export const navStyle = style({
   paddingTop: '10px',
   paddingBottom: '31px',
   backgroundColor: colors.surface[1],
-  borderTop: '1px solid #D5DDD6',
+  borderTop: `1px solid ${colors.brand.line}`,
 })
 
 export const linkStyle = recipe({
@@ -34,7 +34,7 @@ export const linkStyle = recipe({
   variants: {
     active: {
       true: {
-        color: '#17694A',
+        color: colors.brand.accent,
         fontWeight: vars.fontWeight.bold,
       },
     },
