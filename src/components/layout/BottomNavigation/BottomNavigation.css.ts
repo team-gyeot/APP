@@ -10,11 +10,13 @@ export const navStyle = style({
   bottom: 0,
   zIndex: vars.zIndex.sticky,
   display: 'grid',
-  gridTemplateColumns: 'repeat(auto-fit, minmax(0, 1fr))',
-  minHeight: vars.size.bottomNav,
-  paddingBottom: 'env(safe-area-inset-bottom)',
+  gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+  boxSizing: 'border-box',
+  height: vars.size.bottomNav,
+  paddingTop: '10px',
+  paddingBottom: '31px',
   backgroundColor: colors.surface[1],
-  borderTop: `1px solid ${colors.border[1]}`,
+  borderTop: '1px solid #D5DDD6',
 })
 
 export const linkStyle = recipe({
@@ -22,22 +24,23 @@ export const linkStyle = recipe({
     display: 'flex',
     flexDirection: 'column',
     alignItems: 'center',
-    justifyContent: 'center',
-    gap: vars.space[1],
-    minHeight: vars.size.touch,
-    color: colors.text[3],
-    fontSize: vars.fontSize.xs,
+    gap: '2px',
+    minWidth: 0,
+    color: '#8A958E',
+    fontSize: '11px',
     fontWeight: vars.fontWeight.medium,
+    lineHeight: '16px',
   },
   variants: {
     active: {
       true: {
-        color: colors.primary[500],
+        color: '#17694A',
+        fontWeight: vars.fontWeight.bold,
       },
     },
   },
 })
 
-export const labelStyle = style({
-  lineHeight: 1,
+export const iconStyle = style({
+  display: 'block',
 })

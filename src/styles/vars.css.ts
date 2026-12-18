@@ -63,7 +63,7 @@ export const vars = createGlobalTheme(':root', {
   size: {
     touch: '44px',
     header: '56px',
-    bottomNav: '64px',
+    bottomNav: '84px',
   },
   duration: {
     fast: '120ms',
