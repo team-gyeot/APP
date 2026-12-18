@@ -228,14 +228,25 @@ refactor/#6
 
 ### 커밋 시 자동 검사
 
-`git commit` 할 때 Husky가 아래를 실행합니다. 실패하면 커밋이 만들어지지 않습니다.
+`git commit`을 하면 Husky가 두 단계로 검사합니다. 하나라도 실패하면 커밋이 만들어지지 않습니다. 테스트, 타입 검사, 저장소 전체 린트는 이 훅에 없습니다.
 
-| 시점         | 실행                          | 하는 일                                                |
-| ------------ | ----------------------------- | ------------------------------------------------------ |
-| `pre-commit` | `pnpm lint-staged`            | 스테이징된 파일만 ESLint `--fix`와 Prettier를 돌립니다 |
-| `commit-msg` | `pnpm exec commitlint --edit` | 위 커밋 메시지 형식인지 검사합니다                     |
+**1. 커밋 직전 (`pre-commit`)**
 
-대상은 `*.{ts,tsx}`에 ESLint와 Prettier, `*.{json,md,css}`에 Prettier입니다. lint-staged가 고친 파일은 다시 스테이징합니다.
+`pnpm lint-staged`가 스테이징된 파일만 검사합니다. 스테이징된 파일이 없으면 통과합니다. 고친 파일은 다시 스테이징합니다.
+
+| 대상              | 검사                            |
+| ----------------- | ------------------------------- |
+| `*.{ts,tsx}`      | ESLint `--fix`, 이어서 Prettier |
+| `*.{json,md,css}` | Prettier                        |
+
+**2. 커밋 메시지 (`commit-msg`)**
+
+`pnpm exec commitlint --edit`가 제목을 검사합니다.
+
+- 형식은 `[Feat] 제목` 또는 `[Feat] #12 제목`입니다.
+- 타입은 위 표의 `Feat`, `Delete`, `Mod`, `Add`, `Fix`, `Chore`, `HOTFIX`, `Rename`, `Docs`, `Refactor`, `Comment`, `Test`, `Style`만 됩니다.
+- 제목은 100자 이내여야 합니다.
+- `bad message`처럼 형식이 다르면 커밋이 중단됩니다.
 
 ---
 
