@@ -38,6 +38,19 @@ export const buttonRecipe = recipe({
         borderStyle: 'dashed',
         color: colors.brand.ink2,
       },
+      inverse: {
+        backgroundColor: colors.brand.card,
+        color: colors.brand.accent,
+      },
+      bordered: {
+        backgroundColor: colors.brand.card,
+        borderColor: colors.brand.accent,
+        color: colors.brand.accent,
+      },
+      muted: {
+        backgroundColor: colors.brand.canvas,
+        color: colors.brand.muted,
+      },
     },
     size: {
       /** Figma L. 하단 고정 영역 */
@@ -65,6 +78,19 @@ export const buttonRecipe = recipe({
         fontWeight: vars.fontWeight.regular,
         lineHeight: '20.8px',
         letterSpacing: '-0.1px',
+      },
+      card: {
+        height: '52px',
+        borderRadius: vars.radius.button,
+        gap: vars.space[2],
+        fontSize: vars.fontSize.md,
+        fontWeight: vars.fontWeight.bold,
+      },
+      compact: {
+        minHeight: vars.size.touch,
+        borderRadius: vars.radius.md,
+        fontSize: vars.fontSize.sm,
+        fontWeight: vars.fontWeight.bold,
       },
     },
     fullWidth: {

@@ -2,8 +2,8 @@ import { type ButtonHTMLAttributes, type ReactNode } from 'react'
 import { buttonRecipe } from './Button.css.ts'
 import { cn } from '@/utils/cn'
 
-export type ButtonVariant = 'primary' | 'secondary' | 'outline'
-export type ButtonSize = 'sm' | 'md' | 'lg'
+export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'inverse' | 'bordered' | 'muted'
+export type ButtonSize = 'sm' | 'md' | 'lg' | 'card' | 'compact'
 
 export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   /** 버튼 스타일. 기본값 primary */
