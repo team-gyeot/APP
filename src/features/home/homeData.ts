@@ -1,4 +1,6 @@
-import { useQuery } from '@tanstack/react-query'
+import { z } from 'zod'
+
+const lessonDateSchema = z.union([z.iso.date(), z.iso.datetime({ offset: true, local: true })])
 
 export type HomeData = {
   nickname: string
@@ -14,15 +16,21 @@ export type HomeData = {
 }
 
 export function localDate(date: Date) {
-  const year = date.getFullYear()
+  const year = String(date.getFullYear()).padStart(4, '0')
   const month = String(date.getMonth() + 1).padStart(2, '0')
   const day = String(date.getDate()).padStart(2, '0')
   return `${year}-${month}-${day}`
 }
 
-export function daysUntil(date: string, today: Date) {
+export function daysUntil(date: string | null, today: Date): number | null {
+  const parsed = lessonDateSchema.safeParse(date)
+  if (!parsed.success || !Number.isFinite(today.getTime())) return null
+
+  // 수업일은 입력값의 달력 날짜를 유지하고, 시각과 시간대 차이는 일수 계산에서 제외합니다.
   const dayMs = 24 * 60 * 60 * 1000
-  return (Date.parse(date) - Date.parse(localDate(today))) / dayMs
+  const lessonDay = Date.parse(parsed.data.slice(0, 10))
+  const todayDay = Date.parse(localDate(today))
+  return Number.isFinite(todayDay) ? (lessonDay - todayDay) / dayMs : null
 }
 
 export function hasMissingFixedCosts(fixedCosts: string[]) {
@@ -45,8 +53,4 @@ export async function getHomeData(): Promise<HomeData> {
     fixedCosts: ['월세'],
     nextLessonDate: localDate(nextLesson),
   }
-}
-
-export function useHomeData() {
-  return useQuery({ queryKey: ['youth-home'], queryFn: getHomeData })
 }

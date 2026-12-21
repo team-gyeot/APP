@@ -4,7 +4,8 @@ import { toast } from 'sonner'
 import { Button } from '@/components/ui/Button/Button'
 import { ErrorState } from '@/components/ui/ErrorState/ErrorState'
 import { ROUTES } from '@/constants'
-import { daysUntil, hasMissingFixedCosts, localDate, useHomeData } from '@/features/home/homeData'
+import { daysUntil, hasMissingFixedCosts, localDate } from '@/features/home/homeData'
+import { useHomeData } from '@/features/home/useHomeData'
 import gyeoti from '@/assets/home/gyeoti.png'
 import recordIcon from '@/assets/home/record.svg'
 import warningIcon from '@/assets/home/warning.svg'
@@ -56,7 +57,7 @@ export function HomePage() {
   }
 
   const { nickname, mission, fixedCosts, nextLessonDate } = data
-  const lessonDays = nextLessonDate ? daysUntil(nextLessonDate, today) : null
+  const lessonDays = daysUntil(nextLessonDate, today)
 
   return (
     <section className={styles.page}>

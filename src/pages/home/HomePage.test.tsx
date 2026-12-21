@@ -1,9 +1,9 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { Route, Routes } from 'react-router'
 import { BottomNavigation } from '@/components/layout/BottomNavigation/BottomNavigation'
-import { getHomeData } from '@/features/home/homeData'
+import * as homeData from '@/features/home/homeData'
 import { renderWithProviders } from '@/test/test-utils'
 import { HomePage } from './HomePage'
 
@@ -22,6 +22,7 @@ function renderHome() {
 
 describe('HomePage', () => {
   beforeEach(() => localStorage.clear())
+  afterEach(() => vi.restoreAllMocks())
 
   it('shows loading and the mock mission, week and lesson after loading', async () => {
     renderHome()
@@ -61,7 +62,7 @@ describe('HomePage', () => {
   it('shows empty mission and lesson states when no data exists', async () => {
     const { queryClient } = renderHome()
     await screen.findByRole('button', { name: '오늘 기록하기' })
-    const mock = await getHomeData()
+    const mock = await homeData.getHomeData()
     act(() =>
       queryClient.setQueryData(['youth-home'], {
         ...mock,
@@ -75,4 +76,70 @@ describe('HomePage', () => {
     expect(screen.queryByRole('progressbar')).not.toBeInTheDocument()
     expect(screen.queryByRole('region', { name: '빠진 고정비 안내' })).not.toBeInTheDocument()
   })
+
+  it('shows ErrorState when loading fails and loads data after retrying', async () => {
+    const user = userEvent.setup()
+    const mock = await homeData.getHomeData()
+    const fetchHome = vi
+      .spyOn(homeData, 'getHomeData')
+      .mockRejectedValueOnce(new Error('Home load failed'))
+      .mockResolvedValueOnce(mock)
+
+    renderHome()
+    expect(await screen.findByRole('alert')).toHaveTextContent('문제가 발생했어요')
+    await user.click(screen.getByRole('button', { name: '다시 시도' }))
+
+    expect(await screen.findByText('D-2')).toBeInTheDocument()
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    expect(fetchHome).toHaveBeenCalledTimes(2)
+  })
+
+  it('shows D-day on the lesson date even when the date includes time and offset', async () => {
+    const mock = await homeData.getHomeData()
+    vi.spyOn(homeData, 'getHomeData').mockResolvedValue({
+      ...mock,
+      nextLessonDate: `${homeData.localDate(new Date())}T00:00:00+09:00`,
+    })
+
+    renderHome()
+    expect(await screen.findByText('오늘은 수업일이에요')).toBeInTheDocument()
+    expect(screen.getByText('D-day')).toBeInTheDocument()
+  })
+
+  it.each([null, 'invalid-date', '2000-01-01'])(
+    'shows no upcoming lesson when the date is %s',
+    async (nextLessonDate) => {
+      const mock = await homeData.getHomeData()
+      vi.spyOn(homeData, 'getHomeData').mockResolvedValue({ ...mock, nextLessonDate })
+
+      renderHome()
+      expect(await screen.findByText('예정된 수업이 없어요')).toBeInTheDocument()
+      expect(screen.queryByText(/^D-/)).not.toBeInTheDocument()
+      expect(screen.queryByText('수업 전에 기록을 채워 보세요')).not.toBeInTheDocument()
+    },
+  )
+
+  it.each([
+    [2, false],
+    [3, true],
+  ])(
+    'shows encouragement for %i recorded days last week only when eligible',
+    async (days, visible) => {
+      const mock = await homeData.getHomeData()
+      if (!mock.mission) throw new Error('Expected a mock mission')
+      vi.spyOn(homeData, 'getHomeData').mockResolvedValue({
+        ...mock,
+        mission: { ...mock.mission, lastWeekRecordedDays: days },
+      })
+
+      renderHome()
+      await screen.findByRole('progressbar', { name: '미션 진행률' })
+      const encouragement = screen.queryByText(/잘하고 있어요/)
+      if (visible) {
+        expect(encouragement).toBeInTheDocument()
+      } else {
+        expect(encouragement).not.toBeInTheDocument()
+      }
+    },
+  )
 })
