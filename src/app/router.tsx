@@ -20,7 +20,7 @@ export const router = createBrowserRouter([
       {
         path: 'record',
         Component: RecordPage,
-        handle: { title: '기록' } satisfies RouteHandle,
+        handle: { title: '기록', flush: true } satisfies RouteHandle,
       },
       {
         path: 'summary',

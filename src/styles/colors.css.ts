@@ -86,5 +86,13 @@ export const colors = createGlobalTheme(':root', {
     ok: '#1E6B4A',
     okBg: '#E1F0E7',
     card: '#FFFFFF',
+    canvas: '#EDF1EC',
+    muted: '#56635B',
+    cardLine: '#DFE5DF',
+    accentMuted: '#CFE6DA',
+    total: '#0F4A34',
+    warn: '#A0660A',
+    hint: '#8A958E',
+    key: '#F1F4F0',
   },
 })
