@@ -43,6 +43,8 @@ export const vars = createGlobalTheme(':root', {
     /** Figma --radius-lg (button large) */
     buttonLg: '8px',
     md: '10px',
+    card: '16px',
+    button: '12px',
     lg: '14px',
     xl: '20px',
     full: '9999px',
