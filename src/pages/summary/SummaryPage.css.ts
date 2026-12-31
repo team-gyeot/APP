@@ -14,13 +14,6 @@ export const page = style({
 
 export const heading = style({ fontSize: vars.fontSize['2xl'], lineHeight: vars.lineHeight.tight })
 export const muted = style({ color: colors.brand.muted, fontSize: vars.fontSize.sm })
-export const tabs = style({
-  display: 'flex',
-  gap: vars.space[2],
-  borderBottom: `1px solid ${colors.brand.line}`,
-  paddingBottom: vars.space[2],
-})
-export const touch = style({ minHeight: vars.size.touch })
 export const card = style({
   display: 'grid',
   gap: vars.space[2],

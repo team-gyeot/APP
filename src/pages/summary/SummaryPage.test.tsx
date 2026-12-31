@@ -35,7 +35,7 @@ describe('청년 요약', () => {
     const user = userEvent.setup()
     renderSummaryFlow()
     await screen.findByRole('heading', { name: '2주 차 요약' })
-    await user.click(screen.getByRole('button', { name: '이번 달' }))
+    await user.click(screen.getByRole('tab', { name: '이번 달' }))
     await screen.findByRole('heading', { name: '12월 요약' })
     expect(screen.getByText('112만 원')).toBeInTheDocument()
     await user.click(await screen.findByRole('link', { name: '줄일 항목을 정해 보세요' }))
@@ -105,7 +105,7 @@ describe('청년 요약', () => {
       category: '배달',
       targetWon: 150_000,
     })
-    await user.click(screen.getByRole('button', { name: '이번 달' }))
+    await user.click(screen.getByRole('tab', { name: '이번 달' }))
     expect(await screen.findByRole('link', { name: /배달.*8만 원.*15만 원/ })).toBeInTheDocument()
     expect(screen.getByRole('progressbar', { name: '배달' })).toHaveAttribute('aria-valuenow', '53')
   })

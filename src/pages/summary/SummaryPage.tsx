@@ -1,6 +1,6 @@
 import { Link, useSearchParams } from 'react-router'
 import gyeoti from '@/assets/home/gyeoti.png'
-import { Chip } from '@/components/ui/Chip/Chip'
+import { Tab, TabList } from '@/components/ui/Tab/Tab'
 import { ErrorState } from '@/components/ui/ErrorState/ErrorState'
 import { ROUTES } from '@/constants'
 import { formatDate, formatWon, type Period } from '@/features/summary/summaryData'
@@ -201,18 +201,14 @@ export function SummaryPage() {
         ) : null}
         <h1 className={styles.heading}>{title}</h1>
       </header>
-      <div className={styles.tabs} role="group" aria-label="요약 기간">
-        <Chip className={styles.touch} selected={period === 'week'} onClick={() => setParams({})}>
+      <TabList aria-label="요약 기간">
+        <Tab selected={period === 'week'} onClick={() => setParams({})}>
           이번 주
-        </Chip>
-        <Chip
-          className={styles.touch}
-          selected={period === 'month'}
-          onClick={() => setParams({ period: 'month' })}
-        >
+        </Tab>
+        <Tab selected={period === 'month'} onClick={() => setParams({ period: 'month' })}>
           이번 달
-        </Chip>
-      </div>
+        </Tab>
+      </TabList>
       {isPending ? (
         <p role="status" className={styles.muted}>
           불러오는 중…
