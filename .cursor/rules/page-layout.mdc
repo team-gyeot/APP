@@ -1,0 +1,19 @@
+---
+description: 화면 패딩은 AppLayout과 겹치지 않게 맞춘다
+alwaysApply: true
+---
+
+# 화면 레이아웃 패딩
+
+화면을 만들거나 고칠 때 `src/components/layout/AppLayout`의 기본 패딩과 페이지 패딩을 같이 본다. 둘을 더하면 홈보다 콘텐츠가 안쪽으로 들어간다.
+
+- `flush`가 없으면 `main`에 이미 `12px` 패딩이 있다. 페이지는 좌우 패딩을 다시 주지 않는다.
+- 홈처럼 배경을 화면 끝까지 채우고 페이지가 여백을 가지면, 라우트에 `handle: { flush: true }`를 두고 페이지에서만 패딩을 준다.
+- 탭 화면의 좌우 여백은 홈과 같이 `20px`(`vars.space[5]`)로 맞춘다. 홈·요약 페이지 패딩은 `12px 20px 20px`이다.
+- 작업 후 홈과 해당 화면의 제목·카드 왼쪽 시작점을 비교한다. 레이아웃 패딩과 페이지 패딩이 더해져 있으면 고친다.
+
+```tsx
+// 배경을 끝까지 채우는 탭 화면
+handle: { title: '요약', flush: true }
+padding: `${vars.space[3]} ${vars.space[5]} ${vars.space[5]}`
+```
