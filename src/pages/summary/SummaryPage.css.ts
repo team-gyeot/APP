@@ -4,13 +4,12 @@ import { vars } from '@/styles/vars.css.ts'
 
 export const page = style({
   display: 'flex',
-  flex: '1 0 auto',
   flexDirection: 'column',
   gap: vars.space[3],
-  padding: vars.space[5],
-  background: colors.brand.canvas,
-  color: colors.brand.ink,
   minHeight: '100%',
+  padding: `${vars.space[3]} ${vars.space[5]} ${vars.space[5]}`,
+  backgroundColor: colors.brand.canvas,
+  color: colors.brand.ink,
 })
 
 export const heading = style({ fontSize: vars.fontSize['2xl'], lineHeight: vars.lineHeight.tight })

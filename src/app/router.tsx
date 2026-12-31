@@ -26,12 +26,12 @@ export const router = createBrowserRouter([
       {
         path: 'summary',
         Component: SummaryPage,
-        handle: { title: '요약' } satisfies RouteHandle,
+        handle: { title: '요약', flush: true } satisfies RouteHandle,
       },
       {
         path: 'summary/goal',
         Component: GoalSetupPage,
-        handle: { title: '줄일 항목 정하기', hideNav: true } satisfies RouteHandle,
+        handle: { title: '줄일 항목 정하기', hideNav: true, flush: true } satisfies RouteHandle,
       },
       {
         path: '*',
