@@ -14,11 +14,13 @@
 
 ## Screens and styles
 
-- Before writing new markup, check `src/components/ui` and reuse the existing shared components where possible. Do not duplicate existing button, chip, input, badge, or error UI behavior.
-- Do not restyle colors, heights, or border radii already defined by shared components. Combine existing variants or use `className` for adjustments such as width when needed.
-- Keep compositions used by only one screen under `pages`. Add a shared component to `src/components/ui` only when it exists in Figma's `03 컴포넌트` and is not yet implemented in code.
-- Follow `docs/vanilla-extract.md` and existing code for styles. Use `*.css.ts` files and use only the `colors` and `vars` tokens for colors and spacing. Import style files as `./Foo.css.ts`.
-- Check the README's requirements for mobile responsiveness, minimum touch targets, content scrolling, and iOS safe areas.
+- Before working on a screen, read `.cursor/rules/shared-components.mdc` and `.cursor/rules/page-layout.mdc`. Compare the Figma screen with the shared components in `src/components/ui` before writing new markup.
+- Reuse shared controls and their existing variants. Use `Chip` for selection chips and `Tab` inside `TabList` for underlined tabs. Keep shared colors, heights, and border radii intact. Use `className` for layout adjustments such as width.
+- If a shared component is missing, check Figma's `03 컴포넌트` before adding it to `src/components/ui`. Add it there only if it appears in that section. Keep single-screen compositions under `pages`. Confirm any proposed substitute that differs from the design with the team before implementing it.
+- Check the route's `flush` setting, `AppLayout` padding, and page styles together. Avoid adding horizontal padding when the layout already provides it. For a tab screen with a full-width background, set `handle: { flush: true }` and apply padding only on the page. At the same viewport width, compare the left edges of the title and cards with those on Home.
+- When replacing a shared component, update its accessibility semantics and tests together. For underlined tabs, use `tablist` and `tab` roles and expose selection through `aria-selected`. Find tabs by role and accessible name in tests. Verify that switching tabs updates both the selected state and the displayed content.
+- Follow `docs/vanilla-extract.md` and existing code for styles. Use `*.css.ts` files and only the `colors` and `vars` tokens for colors and spacing. Import style files as `./Foo.css.ts`.
+- Check mobile responsiveness, touch targets, content scrolling, and iOS safe areas against the README. If the README differs from the current code on screen styles or shared component behavior, follow the code and report the discrepancy in the work summary. For example, keep the shared `Tab` height and avoid overriding it on a page to meet the README's 44px guideline.
 
 ## Git and collaboration
 
